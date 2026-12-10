@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cyai2niqvha07"]
+
+[ext_resource type="Script" uid="uid://sdf5juwpiasp" path="res://scenes/checkpoint.gd" id="1_ywqth"]
+[ext_resource type="Material" uid="uid://cgr417pnl6wc5" path="res://MDLS/materials/checkpoint.tres" id="1_yyywg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h84av"]
+radius = 0.17368005
+
+[sub_resource type="SphereMesh" id="SphereMesh_h84av"]
+radial_segments = 8
+rings = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_vsimk"]
+
+[sub_resource type="Curve" id="Curve_yyywg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_ywqth"]
+curve = SubResource("Curve_yyywg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ejswk"]
+emission_shape = 1
+emission_sphere_radius = 0.2
+gravity = Vector3(0, 0, 0)
+scale_min = 0.55
+scale_curve = SubResource("CurveTexture_ywqth")
+alpha_curve = SubResource("CurveTexture_vsimk")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8qh5e"]
+material = ExtResource("1_yyywg")
+top_radius = 0.025
+bottom_radius = 0.045
+height = 0.001
+radial_segments = 8
+rings = 0
+
+[sub_resource type="Animation" id="Animation_yyywg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("center:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("center/MeshInstance3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 1.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("center/MeshInstance3D2:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, -1.2)]
+}
+
+[sub_resource type="Animation" id="Animation_ywqth"]
+resource_name = "checkpoint_ide"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("center:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vsimk"]
+resource_name = "player_in"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("center/MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.4829682, 0.4829682),
+"update": 0,
+"values": [Vector3(0, 0, 1.2), Vector3(0, 3, 9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("center/MeshInstance3D2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(0.4829682, 0.4829682),
+"update": 0,
+"values": [Vector3(0, 0, -1.2), Vector3(0, 3, -9)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("center:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(0.4829682),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsimk"]
+_data = {
+&"RESET": SubResource("Animation_yyywg"),
+&"checkpoint_ide": SubResource("Animation_ywqth"),
+&"player_in": SubResource("Animation_vsimk")
+}
+
+[node name="checkpoint" type="Area3D" unique_id=1414422782]
+script = ExtResource("1_ywqth")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1098318335]
+shape = SubResource("SphereShape3D_h84av")
+
+[node name="center" type="Node3D" parent="." unique_id=493263071]
+transform = Transform3D(0.225, 0, 0, 0, 0.225, 0, 0, 0, 0.225, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="center" unique_id=1472117192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+material_override = ExtResource("1_yyywg")
+mesh = SubResource("SphereMesh_h84av")
+
+[node name="GPUParticles3D2" type="GPUParticles3D" parent="center/MeshInstance3D" unique_id=1726839752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.031999946)
+amount = 30
+lifetime = 0.99
+process_material = SubResource("ParticleProcessMaterial_ejswk")
+draw_pass_1 = SubResource("CylinderMesh_8qh5e")
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="center/MeshInstance3D" unique_id=279400082]
+transform = Transform3D(-0.35523307, 0, -0.93477774, 0, 1, 0, 0.93477774, 0, -0.35523307, 0, 0, 0)
+light_color = Color(1, 0.6745098, 0.007843138, 1)
+omni_range = 0.8602446
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="center" unique_id=1282608118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+material_override = ExtResource("1_yyywg")
+mesh = SubResource("SphereMesh_h84av")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="center/MeshInstance3D2" unique_id=88890477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.03210473)
+amount = 30
+lifetime = 0.99
+process_material = SubResource("ParticleProcessMaterial_ejswk")
+draw_pass_1 = SubResource("CylinderMesh_8qh5e")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="center/MeshInstance3D2" unique_id=1552663269]
+transform = Transform3D(-0.35523307, 0, -0.93477774, 0, 1, 0, 0.93477774, 0, -0.35523307, 0, 0, 0)
+light_color = Color(1, 0.6745098, 0.007843138, 1)
+omni_range = 0.8602446
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1472746924]
+libraries/ = SubResource("AnimationLibrary_vsimk")
+autoplay = &"checkpoint_ide"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
