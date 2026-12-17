@@ -10,7 +10,7 @@ func _init() -> void:
 func _ready() -> void:
 	power = randf_range(5,6)
 	for parts:RigidBody3D in self.get_children():
-		parts.angular_damp = 1.5
+		parts.angular_damp = 1.0
 		parts.gravity_scale = 0.6
 		parts.set_collision_mask_value(2, true)
 		parts.apply_impulse(parts.get_child(0).global_position * power, self.global_position)
