@@ -118,6 +118,7 @@ func _physics_process(delta: float) -> void:
 		if cycle == 1:
 			if current_ball == BallTypes.types.wood:
 				var wood_parts_inst:Node3D = wood_parts.instantiate()
+				#wood_parts_inst.player_rotation = rotation
 				get_parent().add_child(wood_parts_inst)
 				wood_parts_inst.position = self.position
 				

@@ -1,5 +1,6 @@
 extends Area3D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var collision: CollisionShape3D = $CollisionShape3D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -15,3 +16,5 @@ func _process(delta: float) -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
 		animation_player.play("player_in")
+		body.respawn = position
+		collision.disabled = true
